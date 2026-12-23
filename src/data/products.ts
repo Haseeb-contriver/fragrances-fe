@@ -85,6 +85,16 @@ export const DISCOVERY: Product = {
 
 export const PRODUCTS: Product[] = [...FRAGRANCES, ...GROOMING, DISCOVERY]
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id)
-export const money = (n: number) => `$${n.toLocaleString('en-US')}`
+
+export type Currency = 'AED' | 'USD'
+export const AED_RATE = 3.67
+export const convertPrice = (usd: number, currency: Currency) =>
+  currency === 'AED' ? Math.round((usd * AED_RATE) / 5) * 5 : usd
+export const money = (n: number, currency: Currency = 'AED') => {
+  const value = convertPrice(n, currency)
+  return currency === 'AED'
+    ? `AED ${value.toLocaleString('en-US')}`
+    : `$${value.toLocaleString('en-US')}`
+}
 export const FREE_SHIPPING = 150
 export const SHIPPING = 12

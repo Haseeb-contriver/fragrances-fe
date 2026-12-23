@@ -40,6 +40,7 @@ export const Magnetic = ({ children }: { children: React.ReactNode }) => {
 
 export const AddToBag = ({ product, size, qty = 1, variant = 'solid', openBag = false }: { product: Product; size?: string; qty?: number; variant?: 'solid' | 'line'; openBag?: boolean }) => {
   const add = useShop((s) => s.add)
+  const currency = useShop((s) => s.currency)
   const open = useUI((s) => s.open)
   const [added, setAdded] = useState(false)
   const timer = useRef(0)
@@ -56,7 +57,7 @@ export const AddToBag = ({ product, size, qty = 1, variant = 'solid', openBag = 
   return (
     <button type="button" className={`btn btn-${variant} ${added ? 'is-added' : ''}`} onClick={click}>
       <span className="btn-roll">
-        <span aria-hidden={added}>Add to bag<span className="btn-price">{money(chosen.price * qty)}</span></span>
+        <span aria-hidden={added}>Add to bag<span className="btn-price">{money(chosen.price * qty, currency)}</span></span>
         <span aria-hidden={!added}>Added to bag</span>
       </span>
       <span className="sr-only">: {product.name}, {chosen.label}</span>

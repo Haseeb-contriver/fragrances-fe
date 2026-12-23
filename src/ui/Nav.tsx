@@ -18,6 +18,8 @@ const Icon = ({ d }: { d: string }) => (
 export const Nav = () => {
   const { ink, panel, ready, open, navAway } = useUI()
   const count = useShop((s) => countOf(s.lines))
+  const currency = useShop((s) => s.currency)
+  const toggleCurrency = useShop((s) => s.toggleCurrency)
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault()
     open(null)
@@ -31,6 +33,14 @@ export const Nav = () => {
         {LINKS.map(([label, id]) => <a key={id} href={`#${id}`} onClick={go(id)}><span data-text={label}>{label}</span></a>)}
       </nav>
       <div className="nav-tools">
+        <button
+          type="button"
+          className="currency-toggle"
+          onClick={toggleCurrency}
+          aria-label={`Switch currency, currently ${currency}`}
+        >
+          {currency}
+        </button>
         <button type="button" onClick={() => open('search')} aria-label="Search"><Icon d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.3 15.3 21 21" /></button>
         <button type="button" className="only-wide" onClick={() => open('account')} aria-label="Account"><Icon d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4.5 21c.6-4 3.6-6 7.5-6s6.9 2 7.5 6" /></button>
         <button type="button" onClick={() => open('bag')} aria-label={`Shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`} className="bag-button">
@@ -49,7 +59,10 @@ export const Nav = () => {
                 <li key={id}><motion.a href={`#${id}`} onClick={go(id)} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.2 + i * 0.06, duration: 0.8, ease: EASE }}>{label}</motion.a></li>
               ))}
             </ul>
-            <button type="button" className="text-link" onClick={() => open('account')}>Account</button>
+            <div className="menu-foot">
+              <button type="button" className="text-link" onClick={() => open('account')}>Account</button>
+              <button type="button" className="text-link" onClick={toggleCurrency}>Currency: {currency}</button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

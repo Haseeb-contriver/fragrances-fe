@@ -1,17 +1,19 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { FREE_SHIPPING, productById, SHIPPING } from '../data/products'
+import { type Currency, FREE_SHIPPING, productById, SHIPPING } from '../data/products'
 
 export type BagLine = { id: string; size: string; qty: number }
 export type Account = { name: string; email: string }
 type Shop = {
   lines: BagLine[]
   account: Account | null
+  currency: Currency
   lastAdded: string | null
   add: (id: string, size: string, qty?: number) => void
   setQty: (id: string, size: string, qty: number) => void
   clear: () => void
   setAccount: (account: Account | null) => void
+  toggleCurrency: () => void
 }
 
 const MAX = 10
@@ -21,6 +23,7 @@ export const useShop = create<Shop>()(
     (set) => ({
       lines: [],
       account: null,
+      currency: 'AED',
       lastAdded: null,
       add: (id, size, qty = 1) =>
         set((s) => {
@@ -36,8 +39,17 @@ export const useShop = create<Shop>()(
         })),
       clear: () => set({ lines: [], lastAdded: null }),
       setAccount: (account) => set({ account }),
+      toggleCurrency: () => set((s) => ({ currency: s.currency === 'AED' ? 'USD' : 'AED' })),
     }),
-    { name: 'velmora-shop', version: 1, partialize: (s) => ({ lines: s.lines, account: s.account }) },
+    {
+      name: 'velmora-shop',
+      version: 2,
+      partialize: (s) => ({ lines: s.lines, account: s.account, currency: s.currency }),
+      migrate: (persisted: unknown) => ({
+        ...(persisted as Partial<Shop>),
+        currency: (persisted as Partial<Shop>)?.currency ?? 'AED',
+      }),
+    },
   ),
 )
 

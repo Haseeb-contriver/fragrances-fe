@@ -89,6 +89,8 @@ main, .footer { position: relative; z-index: 1; }
 .nav-links span { transition: text-indent 0s; }
 .nav-tools { position: relative; z-index: 2; justify-self: end; display: flex; gap: 0.25rem; margin-right: -0.75rem; }
 .nav-tools button { position: relative; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
+.nav-tools .currency-toggle { width: auto; padding: 0 0.55rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; opacity: 0.85; }
+.nav-tools .currency-toggle:hover { opacity: 1; }
 .bag-count { position: absolute; top: 0.3rem; right: 0.15rem; min-width: 1.05rem; height: 1.05rem; padding: 0 0.25rem; display: grid; place-items: center; border-radius: 1rem; background: var(--gold); color: var(--espresso); font-size: 0.6875rem; font-weight: 700; line-height: 1; }
 .burger { display: none !important; }
 .burger i { grid-area: 1/1; width: 1.4rem; height: 1.3px; background: currentColor; transition: transform 0.5s var(--ease); }
@@ -99,6 +101,7 @@ main, .footer { position: relative; z-index: 1; }
 .menu { position: fixed; inset: 0; height: 100dvh; z-index: 1; background: var(--burgundy); color: var(--ivory); padding: calc(var(--nav) + 6vh) var(--gutter) 2.5rem; display: flex; flex-direction: column; justify-content: space-between; align-items: start; }
 .menu li { overflow: hidden; }
 .menu li a { display: block; font: 400 clamp(2.4rem, 11.5vw, 4.5rem)/1.25 var(--serif); }
+.menu-foot { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; align-items: center; }
 @media (hover: hover) {
   .nav-links a:hover span { color: transparent; }
   .nav-links a span::after { transition: transform 0.5s var(--ease); color: var(--ivory); }

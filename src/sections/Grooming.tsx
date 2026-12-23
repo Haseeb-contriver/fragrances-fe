@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { GROOMING, money } from '../data/products'
 import { gsap, useGSAP } from '../lib/motion'
+import { useShop } from '../store/shop'
 import { useUI } from '../store/ui'
 import { reducedMotion, webglAvailable } from '../three/quality'
 import { spray, useStage } from '../three/stage'
@@ -46,6 +47,7 @@ export const Grooming = () => {
 /** The rest of the range as a list, not cards. The picture dissolves through moving water between products. */
 const Shelf = () => {
   const showProduct = useUI((s) => s.showProduct)
+  const currency = useShop((s) => s.currency)
   const [shown, setShown] = useState(rest[0])
   const root = useRef<HTMLElement>(null)
   const map = useRef<SVGFEDisplacementMapElement>(null)
@@ -99,7 +101,7 @@ const Shelf = () => {
             </button>
             <p>{p.line}</p>
             <div className="shelf-buy"><span>{p.sizes[0].label}</span><AddToBag product={p} variant="line" /></div>
-            <span className="sr-only">{money(p.sizes[0].price)}</span>
+            <span className="sr-only">{money(p.sizes[0].price, currency)}</span>
           </li>
         ))}
       </ul>

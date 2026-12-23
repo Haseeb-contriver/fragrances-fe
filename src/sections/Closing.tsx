@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { DISCOVERY, FRAGRANCES, money } from '../data/products'
 import { gsap, scrollToId, useGSAP } from '../lib/motion'
+import { useShop } from '../store/shop'
 import { useUI } from '../store/ui'
 import { reducedMotion, webglAvailable } from '../three/quality'
 import { useStage } from '../three/stage'
@@ -10,6 +11,7 @@ import { LINKS } from '../ui/Nav'
 export const Discovery = () => {
   const stage = useStage<HTMLElement>('discovery')
   const showProduct = useUI((s) => s.showProduct)
+  const currency = useShop((s) => s.currency)
   useGSAP(() => {
     if (reducedMotion()) return
     gsap.fromTo('.set-title .char-in', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.018, scrollTrigger: { trigger: stage.current, start: 'top 35%' } })
@@ -25,7 +27,7 @@ export const Discovery = () => {
             {FRAGRANCES.map((f) => <li key={f.id}><button type="button" onClick={() => showProduct(f.id)}><b>{f.name.replace('Velmora ', '')}</b>{f.family}</button></li>)}
           </ul>
           <div className="set-buy">
-            <p className="set-price">{money(DISCOVERY.sizes[0].price)}<small>{DISCOVERY.type}</small></p>
+            <p className="set-price">{money(DISCOVERY.sizes[0].price, currency)}<small>{DISCOVERY.type}</small></p>
             <Magnetic><AddToBag product={DISCOVERY} openBag /></Magnetic>
           </div>
         </div>
